@@ -2086,12 +2086,12 @@ def from_mc(mc,
         nuc += np.einsum('ij,ji', core_dm, corevhf) * .5
         h1e = mo_coeff.T.dot(hcore + corevhf).dot(mo_coeff)
 
-        iiii = ao2mo.outcore.general_iofree(mol, (inner, ) * 4)
-        iiiv = ao2mo.outcore.general_iofree(mol, (virtual, inner, inner, inner))
-        iviv = ao2mo.outcore.general_iofree(mol, (virtual, inner, virtual, inner))
-        iivv = ao2mo.outcore.general_iofree(mol, (virtual, virtual, inner, inner))
-        from_integrals_nevpt(filename, h1e, iiii, iiiv, iviv, iivv, h1e.shape[0], mol.nelectron - 2 * nFrozen, nuc,
-                             mol.ms, orbsym, tol, float_format)
+    iiii = ao2mo.outcore.general_iofree(mol, (inner, ) * 4)
+    iiiv = ao2mo.outcore.general_iofree(mol, (virtual, inner, inner, inner))
+    iviv = ao2mo.outcore.general_iofree(mol, (virtual, inner, virtual, inner))
+    iivv = ao2mo.outcore.general_iofree(mol, (virtual, virtual, inner, inner))
+    from_integrals_nevpt(filename, h1e, iiii, iiiv, iviv, iivv, h1e.shape[0], mol.nelectron - 2 * nFrozen, nuc,
+                         mol.ms, orbsym, tol, float_format)
 
 
 def from_integrals_nevpt(filename,
